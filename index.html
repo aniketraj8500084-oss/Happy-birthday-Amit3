@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>happy birthday Mera bhai Amit 🎂🎉🤍😎🎊🥰🎈</title>
+<style>
+  /* Deep, vibrant styling */
+  body { 
+    margin: 0; 
+    font-family: 'Arial', sans-serif; 
+    overflow: hidden; 
+    background-color: #050505;
+  }
+  
+  .page { 
+    display: none; 
+    height: 100vh; 
+    width: 100vw; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    text-align: center; 
+    /* Vibrant deep gradient */
+    background: linear-gradient(135deg, #1a0a2e 0%, #4a00e0 50%, #8e2de2 100%); 
+    color: white; 
+    animation: fadeIn 0.8s ease-out;
+  }
+  
+  .active { display: flex; }
+  
+  h1 { 
+    font-size: 3.8rem; 
+    margin-bottom: 20px; 
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.4); 
+    padding: 0 20px;
+  }
+  
+  button { 
+    padding: 18px 40px; 
+    font-size: 1.4rem; 
+    font-weight: bold;
+    cursor: pointer; 
+    background: #ff0055; 
+    color: white; 
+    border: none; 
+    border-radius: 12px; 
+    box-shadow: 0 10px 25px rgba(255, 0, 85, 0.4); 
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+  }
+  
+  button:hover { 
+    transform: scale(1.1) rotate(2deg); 
+    background-color: #ff3377;
+  }
+  
+  .nav-btns { margin-top: 40px; display: flex; gap: 20px; }
+  
+  /* Page 2: Cake */
+  .cake-container { position: relative; }
+  .cake-emoji { font-size: 180px; filter: drop-shadow(0 0 30px rgba(255,255,255,0.3)); }
+  .cake-text { 
+    font-size: 4rem; 
+    font-weight: 900; 
+    color: #ffd700; 
+    text-shadow: 4px 4px 0px #000;
+    margin-top: -20px;
+  }
+
+  /* Page 3: Greeting Card */
+  .card { 
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 60px; 
+    border-radius: 30px; 
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    max-width: 80%; 
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+  }
+  .card h2 { color: #00f2fe; font-size: 3.5rem; margin-top: 0; }
+  .card p { font-size: 1.8rem; line-height: 1.5; color: #eee; }
+
+  /* Page 4: Photo Gallery */
+  .gallery { 
+    display: grid; 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 15px; 
+    padding: 20px; 
+    max-width: 800px; 
+  }
+  .gallery img { 
+    width: 100%; 
+    height: 250px; 
+    object-fit: cover; 
+    border-radius: 10px; 
+    border: 3px solid #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Audio Player -->
+<audio id="bdayAudio" loop>
+  <source src="shanky_song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1: Interface -->
+<div id="page1" class="page active">
+  <h1>🎂 happy birthday Mera bhai Amit 🎂</h1>
+  <p style="font-size: 1.5rem; color: #ddd; margin-bottom: 40px;">Ready for the surprise?</p>
+  <button onclick="startParty()">Enter Celebration 🎉</button>
+</div>
+
+<!-- PAGE 2: Cake -->
+<div id="page2" class="page">
+  <div class="cake-container">
+    <div class="cake-emoji">🎂</div>
+    <div class="cake-text">Happy Birthday Amit</div>
+  </div>
+  <div class="nav-btns">
+    <button onclick="changePage('page3')">Next 👉</button>
+  </div>
+</div>
+
+<!-- PAGE 3: Greeting Card -->
+<div id="page3" class="page">
+  <div class="card">
+    <h2>Best brother in the world 🤍</h2>
+    <p>Wishing you a day as awesome as you are. Keep shining, Amit! 😎🎉</p>
+  </div>
+  <div class="nav-btns">
+    <button onclick="changePage('page2')">Back</button>
+    <button onclick="changePage('page4')">See Memories 📸</button>
+  </div>
+</div>
+
+<!-- PAGE 4: Memories -->
+<div id="page4" class="page">
+  <h1>Memories 🎊</h1>
+  <div class="gallery">
+    <img src="img1.jpg" alt="Memory 1">
+    <img src="img2.jpg" alt="Memory 2">
+    <img src="img3.jpg" alt="Memory 3">
+    <img src="img4.jpg" alt="Memory 4">
+  </div>
+  <div class="nav-btns">
+    <button onclick="changePage('page3')">Back</button>
+  </div>
+</div>
+
+<script>
+  function startParty() {
+    var audio = document.getElementById("bdayAudio");
+    audio.play().catch(e => console.log("Audio play blocked."));
+    changePage('page2');
+  }
+
+  function changePage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+  }
+</script>
+
+</body>
+</html>
